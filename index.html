@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hubungi Kami via WhatsApp</title>
+<meta name="robots" content="noindex,nofollow" />
+<style>
+  :root{
+    --bg:#0b141a; --panel:#111b21; --wa:#25d366; --wa-dark:#1da851;
+    --text:#e9edef; --muted:#8696a0; --line:rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#11321f 0%,var(--bg) 55%);
+    color:var(--text); min-height:100dvh; display:flex; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .card{
+    width:100%; max-width:420px; background:var(--panel);
+    border:1px solid var(--line); border-radius:24px; padding:32px 26px;
+    box-shadow:0 30px 80px rgba(0,0,0,.45); text-align:center;
+    animation:rise .5s ease both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .logo{
+    width:74px;height:74px;margin:0 auto 18px;border-radius:50%;
+    background:linear-gradient(135deg,var(--wa),var(--wa-dark));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 30px rgba(37,211,102,.35);
+  }
+  .logo svg{width:42px;height:42px;fill:#fff}
+  h1{font-size:21px;font-weight:700;margin-bottom:8px;letter-spacing:-.3px}
+  p.sub{color:var(--muted);font-size:14.5px;line-height:1.5;margin-bottom:26px}
+  .btn{
+    width:100%;border:0;cursor:pointer;border-radius:14px;
+    padding:16px 18px;font-size:16px;font-weight:700;color:#03150b;
+    background:linear-gradient(135deg,var(--wa),var(--wa-dark));
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .btn:hover{filter:brightness(1.05)}
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:22px;height:22px;fill:#03150b}
+  .spinner{
+    display:none;margin:10px auto 0;width:34px;height:34px;border-radius:50%;
+    border:3px solid rgba(37,211,102,.25);border-top-color:var(--wa);
+    animation:spin .7s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .note{margin-top:18px;font-size:12px;color:var(--muted)}
+  .loading h1{display:none}
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+    </div>
+    <h1 id="title">Terhubung dengan Tim Kami</h1>
+    <p class="sub" id="subtitle">Klik tombol di bawah untuk mulai chat langsung di WhatsApp. Kami siap membantu Anda.</p>
+    <button class="btn" id="waBtn" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg>
+      Chat via WhatsApp
+    </button>
+    <div class="spinner" id="spinner"></div>
+    <p class="note">Anda akan diarahkan ke aplikasi WhatsApp.</p>
+  </div>
+
+<script>
+  // 1) Ambil semua parameter dari URL (utm_source, utm_campaign, ttclid, dll)
+  const params = new URLSearchParams(window.location.search);
+  const payload = {
+    utm_source:   params.get("utm_source"),
+    utm_id:       params.get("utm_id"),
+    utm_campaign: params.get("utm_campaign"),
+    utm_medium:   params.get("utm_medium"),
+    ttclid:       params.get("ttclid"),
+  };
+
+  // 2) Catat kunjungan (visit) segera setelah halaman dibuka — non-blocking
+  try {
+    fetch("/api/track-visit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(()=>{});
+  } catch(e){}
+
+  // 3) Saat tombol diklik: tampilkan animasi sebentar lalu redirect ke /api/go
+  //    yang mencatat klik + memilih nomor (roulette) + redirect ke WhatsApp.
+  const btn = document.getElementById("waBtn");
+  const spinner = document.getElementById("spinner");
+  const title = document.getElementById("title");
+  const subtitle = document.getElementById("subtitle");
+
+  btn.addEventListener("click", function () {
+    btn.style.display = "none";
+    spinner.style.display = "block";
+    title.textContent = "Menyiapkan koneksi...";
+    subtitle.textContent = "Mohon tunggu sebentar.";
+
+    // teruskan parameter tracking ke endpoint /api/go
+    const qs = new URLSearchParams();
+    if (payload.utm_source)   qs.set("utm_source", payload.utm_source);
+    if (payload.utm_campaign) qs.set("utm_campaign", payload.utm_campaign);
+    if (payload.ttclid)       qs.set("ttclid", payload.ttclid);
+    // pesan custom opsional dari URL (?text=...)
+    const customText = params.get("text");
+    if (customText) qs.set("text", customText);
+
+    // jeda kecil agar animasi terasa (roulette) lalu redirect
+    setTimeout(function () {
+      window.location.href = "/api/go?" + qs.toString();
+    }, 650);
+  });
+</script>
+</body>
+</html>
